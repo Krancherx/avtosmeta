@@ -521,6 +521,7 @@ img, svg { display: block; }
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -2645,6 +2646,289 @@ img, svg { display: block; }
   .form-grid { gap: 10px 8px; }
 }
 
+/* ==========================================================================
+   Синхронизация
+   ========================================================================== */
+
+.sync-side {
+  width: 100%;
+  margin: 0;
+  padding: 8px 8px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.sync-side:hover {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.065);
+}
+.sync-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.sync-title {
+  color: rgba(248, 241, 227, 0.76);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.sync-sub {
+  color: rgba(248, 241, 227, 0.47);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.sync-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #91a097;
+  box-shadow: 0 0 0 4px rgba(145, 160, 151, 0.08);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.sync-dot.green { background: #80d1a6; box-shadow: 0 0 0 4px rgba(128, 209, 166, 0.13); }
+.sync-dot.amber { background: #e1b163; box-shadow: 0 0 0 4px rgba(225, 177, 99, 0.13); }
+.sync-dot.red { background: #e18874; box-shadow: 0 0 0 4px rgba(225, 136, 116, 0.13); }
+.sync-dot.blue { background: #83b8dc; box-shadow: 0 0 0 4px rgba(131, 184, 220, 0.14); }
+.sync-side[data-tone="synced"] .sync-icon { color: #9edab8; }
+.sync-side[data-tone="syncing"] .sync-icon { color: #8bc2e7; }
+.sync-side[data-tone="offline"] .sync-icon { color: #e1b163; }
+.sync-side[data-tone="error"] .sync-icon { color: #e69b8a; }
+.sync-side[data-tone="error"] .sync-title { color: #f0b5a7; }
+.sync-side .sync-icon svg { display: block; }
+.sync-side[data-tone="syncing"] .sync-icon svg { animation: syncSpin 1.05s linear infinite; }
+@keyframes syncSpin { to { transform: rotate(360deg); } }
+
+.mobile-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.mobile-sync-btn {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(31, 46, 37, 0.045);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.mobile-sync-btn:hover { border-color: var(--line-strong); background: #fffefa; }
+.mobile-sync-btn .sync-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  border: 1px solid var(--surface);
+  box-shadow: none;
+  box-sizing: content-box;
+}
+.mobile-sync-btn[data-tone="synced"] { color: var(--accent); }
+.mobile-sync-btn[data-tone="syncing"] { color: var(--blue); }
+.mobile-sync-btn[data-tone="offline"] { color: var(--amber); }
+.mobile-sync-btn[data-tone="error"] { color: var(--red); }
+.mobile-sync-icon { display: grid; place-items: center; width: 19px; height: 19px; }
+.mobile-sync-btn[data-tone="syncing"] .mobile-sync-icon svg { animation: syncSpin 1.05s linear infinite; }
+
+.sync-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid #d3e6db;
+  border-radius: 16px;
+  background: var(--forest-soft);
+  color: #36574b;
+  font-size: 11.5px;
+  line-height: 1.58;
+}
+.sync-intro-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 7px rgba(28, 76, 60, 0.07);
+}
+.sync-intro strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sync-intro p { margin: 0; }
+
+.sync-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sync-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.sync-step-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--surface-tint);
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.sync-steps b { color: var(--ink); font-weight: 700; }
+.sync-steps code {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-tint);
+  color: var(--ink-2);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 9.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sync-resource-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  margin-top: 14px;
+}
+.sync-resource-row .btn svg { margin-top: -1px; }
+.sync-token-field { margin-top: 15px; }
+.sync-token-input {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.sync-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid #d3e6db;
+  border-radius: 16px;
+  background: #eef5f1;
+  color: #36574b;
+}
+.sync-status-card.is-error { border-color: var(--red-line); background: var(--red-soft); color: #8e3728; }
+.sync-status-card.is-offline { border-color: var(--amber-line); background: var(--amber-soft); color: #74501f; }
+.sync-status-card.is-idle { border-color: var(--line); background: var(--surface-soft); color: var(--muted); }
+.sync-status-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 7px rgba(28, 76, 60, 0.06);
+}
+.sync-status-card.is-error .sync-status-icon { color: var(--red); }
+.sync-status-card.is-offline .sync-status-icon { color: var(--amber); }
+.sync-status-card.is-idle .sync-status-icon { color: var(--muted); }
+.sync-status-title {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sync-status-text {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.sync-status-card.is-error .sync-status-text { color: #8e3728; }
+.sync-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 13px;
+}
+.sync-info-item {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.sync-info-item span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted-2);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.sync-info-item b {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.sync-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.sync-note b { color: var(--ink-2); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .sync-info-grid { grid-template-columns: 1fr; }
+  .sync-status-card { padding: 12px; }
+  .sync-steps li { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .mobile-topbar { gap: 8px; }
+  .mobile-topbar-actions { gap: 6px; }
+  .mobile-garage-btn { max-width: 142px; }
+  .sync-intro { padding: 11px 12px; border-radius: 14px; }
+  .sync-intro-icon { width: 32px; height: 32px; border-radius: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -2700,12 +2984,13 @@ img, svg { display: block; }
       </section>
 
       <div class="sidebar-footer">
-        <div class="local-note">
-          <span class="local-note-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.5v5.3c0 4.3 2.9 7.3 7 8.7 4.1-1.4 7-4.4 7-8.7V6.5l-7-3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>
+        <button class="local-note sync-side" id="syncSideButton" type="button" data-action="open-sync" aria-label="Настроить синхронизацию">
+          <span class="local-note-icon sync-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.5 3.3 3.3 0 0 0 2.1 6.5Z"/></svg>
           </span>
-          <span>Данные хранятся<br>в этом браузере</span>
-        </div>
+          <span class="sync-copy"><span class="sync-title">Синхронизация выключена</span><span class="sync-sub">Настроить</span></span>
+          <span class="sync-dot" aria-hidden="true"></span>
+        </button>
         <button class="side-link" type="button" data-action="export-data">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg>
           Скачать копию данных
@@ -2727,11 +3012,17 @@ img, svg { display: block; }
           <span class="brand-tagline brand-tagline--dark">сервисный журнал</span>
         </span>
       </button>
-      <button class="mobile-garage-btn" type="button" data-action="open-car-menu" aria-haspopup="dialog">
-        <span class="mobile-garage-label">Автомобиль</span>
-        <span class="mobile-garage-value" id="mobileCarLabel">—</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-      </button>
+      <div class="mobile-topbar-actions">
+        <button class="mobile-sync-btn" id="mobileSyncButton" type="button" data-action="open-sync" aria-label="Настроить синхронизацию" title="Синхронизация">
+          <span class="mobile-sync-icon" aria-hidden="true"></span>
+          <span class="sync-dot" aria-hidden="true"></span>
+        </button>
+        <button class="mobile-garage-btn" type="button" data-action="open-car-menu" aria-haspopup="dialog">
+          <span class="mobile-garage-label">Автомобиль</span>
+          <span class="mobile-garage-value" id="mobileCarLabel">—</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+      </div>
     </header>
 
     <main class="main" id="mainContent" tabindex="-1">
@@ -3023,6 +3314,14 @@ img, svg { display: block; }
   'use strict';
 
   const STORAGE_KEY = 'avtosmeta.v1';
+  const SYNC_STORAGE_KEY = 'avtosmeta.sync.v1';
+  const SYNC_CONFIG = {
+    owner: 'Krancherx',
+    repo: 'avtosmeta-sync',
+    branch: 'main',
+    path: 'sync-data.json'
+  };
+  const SYNC_POLL_MS = 20000;
 
   const viewRoot = document.getElementById('viewRoot');
   const garageList = document.getElementById('garageList');
@@ -3053,7 +3352,13 @@ img, svg { display: block; }
     download: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg>',
     calendarSmall: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17M8.5 14.5h2M14 14.5h1.5M8.5 17.5h2"/></svg>',
     list: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5M12 16.6h.01"/></svg>'
+    alert: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5M12 16.6h.01"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 18.5h9.3a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6 3.3 3.3 0 0 0 1.6 6.4Z"/></svg>',
+    cloudCheck: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 18.5h9.3a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6 3.3 3.3 0 0 0 1.6 6.4Z"/><path d="m9.2 13.2 1.9 1.9 3.7-3.9"/></svg>',
+    cloudOff: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 18.5h8.3a4 4 0 0 0 2.4-7.2M15 7.1a6 6 0 0 0-8.6 3.2 3.4 3.4 0 0 0-2.1 5.8"/><path d="m4 4 16 16"/></svg>',
+    sync: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7.5V4m0 3.5h-3.5"/><path d="M19.2 11.4a7.5 7.5 0 0 0-12.6-3.9L4 10.2"/><path d="M4 16.5V20m0-3.5h3.5"/><path d="M4.8 12.6a7.5 7.5 0 0 0 12.6 3.9l2.6-2.7"/></svg>',
+    external: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8"/><path d="M18 13.5v4A1.5 1.5 0 0 1 16.5 19h-10A1.5 1.5 0 0 1 5 17.5v-10A1.5 1.5 0 0 1 6.5 6h4"/></svg>',
+    key: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="m10.6 12.4 8.4-8.4M16.5 6.5 19 9M14 9l2 2"/></svg>'
   };
 
   /* ---------- Утилиты ---------- */
@@ -3208,15 +3513,72 @@ img, svg { display: block; }
     return normalizeState(window.createAvtoSeed());
   }
 
-  function saveState() {
+  function saveState(options) {
+    const opts = options || {};
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (error) {
       console.warn('Не удалось сохранить данные:', error);
     }
+    if (appReady && !opts.fromSync && !opts.selectionOnly && syncSettings.token) {
+      syncSettings.lastLocalChangeAt = new Date().toISOString();
+      saveSyncSettings();
+      scheduleSyncPush(700);
+    }
+  }
+
+  function loadSyncSettings() {
+    const defaults = {
+      token: null,
+      login: null,
+      remoteSha: null,
+      base: null,
+      lastSyncAt: null,
+      lastLocalChangeAt: null,
+      deviceId: uid('device')
+    };
+    try {
+      const stored = window.localStorage.getItem(SYNC_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            token: parsed.token ? String(parsed.token) : null,
+            login: parsed.login ? String(parsed.login) : null,
+            remoteSha: parsed.remoteSha ? String(parsed.remoteSha) : null,
+            base: parsed.base && typeof parsed.base === 'object' ? parsed.base : null,
+            lastSyncAt: parsed.lastSyncAt || null,
+            lastLocalChangeAt: parsed.lastLocalChangeAt || null,
+            deviceId: parsed.deviceId ? String(parsed.deviceId) : defaults.deviceId
+          };
+        }
+      }
+    } catch (error) {
+      console.warn('Не удалось прочитать настройки синхронизации:', error);
+    }
+    return defaults;
+  }
+
+  function saveSyncSettings() {
+    try {
+      window.localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(syncSettings));
+    } catch (error) {
+      console.warn('Не удалось сохранить настройки синхронизации:', error);
+    }
   }
 
   let state = loadState();
+  let syncSettings = loadSyncSettings();
+  const syncUi = {
+    syncing: false,
+    pending: false,
+    lastError: null,
+    offline: false
+  };
+  let syncPushTimer = null;
+  let syncPollTimer = null;
+  let syncInFlight = null;
+  let appReady = false;
   const ui = {
     view: 'smeta',
     expandedVisits: new Set(),
@@ -3688,6 +4050,7 @@ img, svg { display: block; }
     } else {
       viewRoot.innerHTML = renderSmeta(activeCar());
     }
+    renderSyncStatus();
 
     if (restoreSearch) {
       const input = document.getElementById('historySearch');
@@ -4182,6 +4545,7 @@ img, svg { display: block; }
     if (target && document.contains(target) && typeof target.focus === 'function') {
       target.focus({ preventScroll: true });
     }
+    if (appReady && syncSettings.token) scheduleSyncPush(500);
   }
 
   function modalFrame(options) {
@@ -4218,6 +4582,7 @@ img, svg { display: block; }
     else if (activeModal.type === 'forecast') markup = renderForecastModal();
     else if (activeModal.type === 'schedule-add') markup = renderScheduleAddModal();
     else if (activeModal.type === 'car-menu') markup = renderCarMenuModal();
+    else if (activeModal.type === 'sync') markup = renderSyncModal();
     else if (activeModal.type === 'visit') markup = renderVisitModal();
 
     modalRoot.innerHTML = markup;
@@ -4781,6 +5146,16 @@ img, svg { display: block; }
       switchCar(id);
       return;
     }
+    if (activeModal && activeModal.type === 'sync') {
+      if (action === 'sync-now') {
+        manualSyncFromModal();
+        return;
+      }
+      if (action === 'sync-disconnect') {
+        disconnectSyncFromModal();
+        return;
+      }
+    }
     if (!activeModal) return;
     if (activeModal.type === 'visit') {
       if (action === 'pick-suggestion') {
@@ -4810,6 +5185,11 @@ img, svg { display: block; }
   function handleModalInput(event) {
     const t = event.target;
     if (!activeModal) return;
+    if (activeModal.type === 'sync' && t.id === 'syncTokenInput') {
+      activeModal.tokenDraft = t.value;
+      activeModal.error = '';
+      return;
+    }
     if (activeModal.type === 'mileage' && t.id === 'mileageInput') {
       const digits = t.value.replace(/\D+/g, '');
       if (digits !== t.value) t.value = digits;
@@ -4956,6 +5336,11 @@ img, svg { display: block; }
     if (!form) return;
     const formName = form.dataset.modalForm;
 
+    if (formName === 'sync-connect') {
+      connectSyncFromModal();
+      return;
+    }
+
     if (formName === 'confirm') {
       const callback = activeModal.onConfirm;
       if (typeof callback === 'function') callback();
@@ -5051,7 +5436,7 @@ img, svg { display: block; }
     ui.expandedVisits.clear();
     ui.search = '';
     ui.historyFilter = 'all';
-    saveState();
+    saveState({ selectionOnly: true });
     renderApp({ keepScroll: false });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -5188,6 +5573,761 @@ img, svg { display: block; }
     }
   }
 
+  /* ==========================================================================
+     Автоматическая синхронизация через приватный репозиторий GitHub
+     ========================================================================== */
+
+  function syncError(code, message) {
+    const error = new Error(message);
+    error.syncCode = code;
+    return error;
+  }
+
+  function cloneJson(value) {
+    if (value === null || value === undefined) return value;
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function jsonEqual(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { window.setTimeout(resolve, ms); });
+  }
+
+  function utf8ToBase64(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return window.btoa(binary);
+  }
+
+  function base64ToUtf8(value) {
+    const clean = String(value || '').replace(/\s+/g, '');
+    const binary = window.atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  /* ----- Снимок данных для облака и слияние изменений ----- */
+
+  function syncDataFromState(source) {
+    const src = source || state;
+    return {
+      version: src.version || 1,
+      forecastPercent: src.forecastPercent,
+      cars: cloneJson(src.cars)
+    };
+  }
+
+  let cachedSeedSyncData = null;
+  function getSeedSyncData() {
+    if (!cachedSeedSyncData) {
+      const seedState = normalizeState(window.createAvtoSeed());
+      cachedSeedSyncData = syncDataFromState(seedState);
+    }
+    return cloneJson(cachedSeedSyncData);
+  }
+
+  function applySyncDataToLocal(data) {
+    const nextState = normalizeState({
+      version: data.version || 1,
+      selectedCarId: state.selectedCarId,
+      forecastPercent: data.forecastPercent,
+      cars: cloneJson(data.cars)
+    });
+    if (!nextState) throw syncError('bad_remote', 'Не удалось прочитать данные синхронизации.');
+    state = nextState;
+  }
+
+  function pick3(baseValue, localValue, remoteValue, preferLocal) {
+    if (jsonEqual(localValue, remoteValue)) return cloneJson(localValue);
+    const localChanged = !jsonEqual(localValue, baseValue);
+    const remoteChanged = !jsonEqual(remoteValue, baseValue);
+    if (localChanged && !remoteChanged) return cloneJson(localValue);
+    if (remoteChanged && !localChanged) return cloneJson(remoteValue);
+    return cloneJson(preferLocal ? localValue : remoteValue);
+  }
+
+  function mergeKeyedArray(baseArr, localArr, remoteArr, preferLocal, mergeFn) {
+    const bMap = new Map();
+    const lMap = new Map();
+    const rMap = new Map();
+    (baseArr || []).forEach(function (x) { if (x && x.id) bMap.set(x.id, x); });
+    (localArr || []).forEach(function (x) { if (x && x.id) lMap.set(x.id, x); });
+    (remoteArr || []).forEach(function (x) { if (x && x.id) rMap.set(x.id, x); });
+    const ids = [];
+    (localArr || []).forEach(function (x) { if (x && x.id && ids.indexOf(x.id) === -1) ids.push(x.id); });
+    (remoteArr || []).forEach(function (x) { if (x && x.id && ids.indexOf(x.id) === -1) ids.push(x.id); });
+    (baseArr || []).forEach(function (x) { if (x && x.id && ids.indexOf(x.id) === -1) ids.push(x.id); });
+
+    const result = [];
+    ids.forEach(function (id) {
+      const b = bMap.get(id) || null;
+      const l = lMap.get(id) || null;
+      const r = rMap.get(id) || null;
+      if (l && r) {
+        if (b) {
+          const lc = !jsonEqual(l, b);
+          const rc = !jsonEqual(r, b);
+          if (lc && rc && typeof mergeFn === 'function') result.push(mergeFn(b, l, r, preferLocal));
+          else if (lc && !rc) result.push(cloneJson(l));
+          else if (rc && !lc) result.push(cloneJson(r));
+          else if (lc && rc) result.push(cloneJson(preferLocal ? l : r));
+          else result.push(cloneJson(l));
+        } else {
+          result.push(cloneJson(preferLocal ? l : r));
+        }
+      } else if (l && !r) {
+        if (!b) result.push(cloneJson(l));
+        else if (!jsonEqual(l, b) && preferLocal) result.push(cloneJson(l));
+      } else if (!l && r) {
+        if (!b) result.push(cloneJson(r));
+        else if (!jsonEqual(r, b) && !preferLocal) result.push(cloneJson(r));
+      }
+    });
+    return result;
+  }
+
+  function mergeWorkItem(b, l, r, preferLocal) {
+    return {
+      id: l.id,
+      categoryId: pick3(b.categoryId, l.categoryId, r.categoryId, preferLocal),
+      title: pick3(b.title, l.title, r.title, preferLocal),
+      partsCost: pick3(b.partsCost, l.partsCost, r.partsCost, preferLocal),
+      laborCost: pick3(b.laborCost, l.laborCost, r.laborCost, preferLocal)
+    };
+  }
+
+  function mergeVisit(b, l, r, preferLocal) {
+    return {
+      id: l.id,
+      mileage: pick3(b.mileage, l.mileage, r.mileage, preferLocal),
+      date: pick3(b.date, l.date, r.date, preferLocal),
+      dateEstimated: pick3(b.dateEstimated, l.dateEstimated, r.dateEstimated, preferLocal),
+      sourceText: pick3(b.sourceText, l.sourceText, r.sourceText, preferLocal),
+      importNote: pick3(b.importNote, l.importNote, r.importNote, preferLocal),
+      items: mergeKeyedArray(b.items || [], l.items || [], r.items || [], preferLocal, mergeWorkItem)
+    };
+  }
+
+  function mergeScheduleItem(b, l, r, preferLocal) {
+    return {
+      id: l.id,
+      name: pick3(b.name, l.name, r.name, preferLocal),
+      shortName: pick3(b.shortName, l.shortName, r.shortName, preferLocal),
+      intervalKm: pick3(b.intervalKm, l.intervalKm, r.intervalKm, preferLocal),
+      intervalMonths: pick3(b.intervalMonths, l.intervalMonths, r.intervalMonths, preferLocal),
+      custom: pick3(b.custom, l.custom, r.custom, preferLocal)
+    };
+  }
+
+  function mergeCar(b, l, r, preferLocal) {
+    return {
+      id: l.id,
+      make: pick3(b.make, l.make, r.make, preferLocal),
+      model: pick3(b.model, l.model, r.model, preferLocal),
+      year: pick3(b.year, l.year, r.year, preferLocal),
+      currentMileage: pick3(b.currentMileage, l.currentMileage, r.currentMileage, preferLocal),
+      schedule: mergeKeyedArray(b.schedule || [], l.schedule || [], r.schedule || [], preferLocal, mergeScheduleItem),
+      visits: mergeKeyedArray(b.visits || [], l.visits || [], r.visits || [], preferLocal, mergeVisit)
+    };
+  }
+
+  function mergeSyncData(base, local, remote, preferLocal) {
+    return {
+      version: remote.version || local.version || 1,
+      forecastPercent: pick3(base.forecastPercent, local.forecastPercent, remote.forecastPercent, preferLocal),
+      cars: mergeKeyedArray(base.cars || [], local.cars || [], remote.cars || [], preferLocal, mergeCar)
+    };
+  }
+
+  /* ----- GitHub Contents API ----- */
+
+  async function githubRequest(path, options) {
+    const opts = options || {};
+    const token = opts.token || syncSettings.token;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      Authorization: 'Bearer ' + token
+    };
+    if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    let response;
+    try {
+      response = await window.fetch('https://api.github.com' + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store'
+      });
+    } catch (error) {
+      throw syncError('offline', 'Нет связи с GitHub. Синхронизация возобновится автоматически.');
+    }
+    if (opts.allow404 && response.status === 404) return { status: 404, data: null };
+    if (response.status === 409 || response.status === 422) {
+      throw syncError('conflict', 'Файл синхронизации изменился во время запроса. Повторяем…');
+    }
+    let data = null;
+    try { data = await response.json(); } catch (error) { /* not JSON */ }
+    if (!response.ok) {
+      if (response.status === 401) {
+        throw syncError('http_401', 'GitHub не принял токен. Проверьте, что он не истёк и скопирован целиком.');
+      }
+      if (response.status === 403 || response.status === 429) {
+        throw syncError('http_' + response.status, 'У токена нет нужного доступа или превышен лимит запросов GitHub. Попробуйте позже.');
+      }
+      if (response.status === 404) {
+        throw syncError('http_404', 'Репозиторий или файл синхронизации недоступен. Убедитесь, что токен выдан для ' + SYNC_CONFIG.owner + '/' + SYNC_CONFIG.repo + '.');
+      }
+      throw syncError('http_' + response.status, 'GitHub ответил ошибкой ' + response.status + '. Попробуем ещё раз позже.');
+    }
+    return { status: response.status, data: data };
+  }
+
+  function syncRepoPath(suffix) {
+    return '/repos/' + SYNC_CONFIG.owner + '/' + SYNC_CONFIG.repo + (suffix || '');
+  }
+
+  async function fetchRemoteSync(token) {
+    const path = syncRepoPath('/contents/' + encodeURIComponent(SYNC_CONFIG.path) + '?ref=' + encodeURIComponent(SYNC_CONFIG.branch) + '&t=' + Date.now());
+    const response = await githubRequest(path, { token: token, allow404: true });
+    if (response.status === 404) return { exists: false, sha: null, doc: null };
+    const file = response.data;
+    if (!file || file.type !== 'file' || typeof file.content !== 'string') {
+      throw syncError('bad_remote', 'Файл синхронизации имеет неожиданный формат.');
+    }
+    let doc;
+    try {
+      doc = JSON.parse(base64ToUtf8(file.content));
+    } catch (error) {
+      throw syncError('bad_remote', 'Не удалось прочитать файл синхронизации. Возможно, он повреждён.');
+    }
+    if (!doc || doc.schema !== 1 || !doc.data || !Array.isArray(doc.data.cars)) {
+      throw syncError('bad_remote', 'Файл синхронизации создан другой версией приложения или повреждён.');
+    }
+    return { exists: true, sha: file.sha, doc: doc };
+  }
+
+  async function putRemoteSync(token, data, sha) {
+    const doc = {
+      schema: 1,
+      app: 'avtosmeta',
+      updatedAt: new Date().toISOString(),
+      deviceId: syncSettings.deviceId,
+      data: cloneJson(data)
+    };
+    const body = {
+      message: 'sync: обновление данных',
+      content: utf8ToBase64(JSON.stringify(doc)),
+      branch: SYNC_CONFIG.branch
+    };
+    if (sha) body.sha = sha;
+    const response = await githubRequest(syncRepoPath('/contents/' + encodeURIComponent(SYNC_CONFIG.path)), {
+      method: 'PUT',
+      token: token,
+      body: body
+    });
+    if (!response.data || !response.data.content || !response.data.content.sha) {
+      throw syncError('bad_response', 'GitHub не подтвердил сохранение данных. Попробуем ещё раз позже.');
+    }
+    return { sha: response.data.content.sha, doc: doc };
+  }
+
+  /* ----- Подключение и отключение ----- */
+
+  async function connectSync(token) {
+    syncUi.syncing = true;
+    syncUi.lastError = null;
+    syncUi.offline = false;
+    renderSyncStatus();
+    try {
+      let user;
+      try {
+        user = await githubRequest('/user', { token: token });
+      } catch (error) {
+        if (error.syncCode === 'http_401') throw syncError('bad_token', 'GitHub не принял токен. Проверьте, что он скопирован целиком и не истёк.');
+        throw error;
+      }
+      const login = user.data && user.data.login ? String(user.data.login) : '';
+      if (login.toLowerCase() !== SYNC_CONFIG.owner.toLowerCase()) {
+        throw syncError('wrong_user', 'Токен выдан для другого аккаунта GitHub. Нужен аккаунт ' + SYNC_CONFIG.owner + '.');
+      }
+      const repoInfo = await githubRequest(syncRepoPath(''), { token: token });
+      if (repoInfo.data && repoInfo.data.permissions && repoInfo.data.permissions.push === false) {
+        throw syncError('no_write', 'У токена нет права записи. В настройках токена включите Contents: Read and write.');
+      }
+
+      let succeeded = false;
+      for (let attempt = 0; attempt < 4 && !succeeded; attempt++) {
+        try {
+          const remote = await fetchRemoteSync(token);
+          const localData = syncDataFromState(state);
+          let merged = localData;
+          let remoteSha = null;
+          let needsPush = false;
+          if (remote.exists) {
+            merged = mergeSyncData(getSeedSyncData(), localData, remote.doc.data, true);
+            remoteSha = remote.sha;
+            needsPush = !jsonEqual(merged, remote.doc.data);
+          } else {
+            needsPush = true;
+          }
+          if (!jsonEqual(merged, localData)) {
+            applySyncDataToLocal(merged);
+            saveState({ fromSync: true });
+            renderApp();
+          }
+          if (needsPush) {
+            const pushed = await putRemoteSync(token, merged, remoteSha);
+            remoteSha = pushed.sha;
+          }
+          syncSettings.token = token;
+          syncSettings.login = login;
+          syncSettings.remoteSha = remoteSha;
+          syncSettings.base = cloneJson(merged);
+          syncSettings.lastSyncAt = new Date().toISOString();
+          syncSettings.lastLocalChangeAt = null;
+          saveSyncSettings();
+          syncUi.offline = false;
+          syncUi.lastError = null;
+          succeeded = true;
+        } catch (error) {
+          if (error && error.syncCode === 'conflict' && attempt < 3) {
+            await sleep(350);
+            continue;
+          }
+          throw error;
+        }
+      }
+      if (!succeeded) throw syncError('conflict', 'Не удалось согласовать данные при подключении. Попробуйте ещё раз.');
+      return { ok: true, login: login };
+    } finally {
+      syncUi.syncing = false;
+      renderSyncStatus();
+    }
+  }
+
+  function disconnectSync() {
+    if (syncPushTimer) { window.clearTimeout(syncPushTimer); syncPushTimer = null; }
+    syncSettings.token = null;
+    syncSettings.login = null;
+    syncSettings.remoteSha = null;
+    syncSettings.base = null;
+    syncSettings.lastSyncAt = null;
+    syncSettings.lastLocalChangeAt = null;
+    saveSyncSettings();
+    syncUi.syncing = false;
+    syncUi.pending = false;
+    syncUi.lastError = null;
+    syncUi.offline = false;
+    renderSyncStatus();
+  }
+
+  /* ----- Автоматическая отправка и получение ----- */
+
+  function scheduleSyncPush(delay) {
+    if (!syncSettings.token) return;
+    if (syncUi.syncing) { syncUi.pending = true; return; }
+    if (syncPushTimer) window.clearTimeout(syncPushTimer);
+    syncPushTimer = window.setTimeout(function () {
+      syncPushTimer = null;
+      if (!syncSettings.token) return;
+      if (activeModal && activeModal.type !== 'sync') { syncUi.pending = true; return; }
+      syncNow({ silent: true });
+    }, typeof delay === 'number' ? delay : 700);
+  }
+
+  function pollSync() {
+    if (!syncSettings.token || syncUi.syncing) return;
+    if (activeModal && activeModal.type !== 'sync') return;
+    syncNow({ silent: true });
+  }
+
+  function syncNow(options) {
+    const opts = options || {};
+    if (!syncSettings.token) return Promise.resolve({ ok: false, error: 'Синхронизация не подключена.' });
+    if (syncInFlight) {
+      syncUi.pending = true;
+      return syncInFlight;
+    }
+    if (navigator.onLine === false) {
+      syncUi.offline = true;
+      renderSyncStatus();
+      return Promise.resolve({ ok: false, offline: true, error: 'Нет сети' });
+    }
+
+    syncInFlight = (async function () {
+      syncUi.syncing = true;
+      syncUi.lastError = null;
+      syncUi.offline = false;
+      renderSyncStatus();
+      let ok = false;
+      try {
+        const token = syncSettings.token;
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const localSnapshot = syncDataFromState(state);
+          const remote = await fetchRemoteSync(token);
+
+          if (!remote.exists) {
+            const created = await putRemoteSync(token, localSnapshot, null);
+            syncSettings.base = cloneJson(localSnapshot);
+            syncSettings.remoteSha = created.sha;
+            syncSettings.lastSyncAt = new Date().toISOString();
+            saveSyncSettings();
+            ok = true;
+            break;
+          }
+
+          const remoteData = remote.doc.data;
+          const baseData = syncSettings.base || getSeedSyncData();
+          const remoteChanged = !syncSettings.base || remote.sha !== syncSettings.remoteSha;
+
+          if (!remoteChanged) {
+            if (jsonEqual(localSnapshot, baseData)) {
+              syncSettings.base = cloneJson(remoteData);
+              syncSettings.remoteSha = remote.sha;
+              syncSettings.lastSyncAt = new Date().toISOString();
+              saveSyncSettings();
+              ok = true;
+              break;
+            }
+            const pushed = await putRemoteSync(token, localSnapshot, remote.sha);
+            syncSettings.base = cloneJson(localSnapshot);
+            syncSettings.remoteSha = pushed.sha;
+            syncSettings.lastSyncAt = new Date().toISOString();
+            saveSyncSettings();
+            ok = true;
+            break;
+          }
+
+          const localStamp = syncSettings.lastLocalChangeAt || '';
+          const remoteStamp = remote.doc.updatedAt || '';
+          const preferLocal = Boolean(localStamp && (!remoteStamp || localStamp > remoteStamp));
+          const merged = mergeSyncData(baseData, localSnapshot, remoteData, preferLocal);
+
+          if (!jsonEqual(syncDataFromState(state), localSnapshot)) {
+            await sleep(150);
+            continue;
+          }
+
+          const localNeedsUpdate = !jsonEqual(merged, localSnapshot);
+          const remoteNeedsUpdate = !jsonEqual(merged, remoteData);
+
+          if (localNeedsUpdate) {
+            applySyncDataToLocal(merged);
+            saveState({ fromSync: true });
+            renderApp();
+          }
+
+          if (remoteNeedsUpdate) {
+            try {
+              const pushed = await putRemoteSync(token, merged, remote.sha);
+              syncSettings.base = cloneJson(merged);
+              syncSettings.remoteSha = pushed.sha;
+            } catch (error) {
+              if (error && error.syncCode === 'conflict') {
+                // Сохраняем уже влитые изменения как новую базу и повторяем слияние.
+                if (localNeedsUpdate) {
+                  syncSettings.base = cloneJson(merged);
+                  syncSettings.remoteSha = null;
+                } else {
+                  syncSettings.base = cloneJson(remoteData);
+                  syncSettings.remoteSha = remote.sha;
+                }
+                saveSyncSettings();
+                await sleep(280);
+                continue;
+              }
+              throw error;
+            }
+          } else {
+            syncSettings.base = cloneJson(remoteData);
+            syncSettings.remoteSha = remote.sha;
+          }
+          syncSettings.lastSyncAt = new Date().toISOString();
+          saveSyncSettings();
+          ok = true;
+          break;
+        }
+        if (!ok) throw syncError('conflict', 'Не удалось согласовать изменения. Попробуем ещё раз автоматически.');
+        syncUi.lastError = null;
+        syncUi.offline = false;
+      } catch (error) {
+        ok = false;
+        if (error && error.syncCode === 'offline') {
+          syncUi.offline = true;
+          syncUi.lastError = null;
+        } else {
+          syncUi.offline = false;
+          syncUi.lastError = error && error.message ? error.message : 'Не удалось синхронизировать данные.';
+        }
+      } finally {
+        syncUi.syncing = false;
+        syncInFlight = null;
+        renderSyncStatus();
+        if (syncSettings.token) {
+          const localNow = syncDataFromState(state);
+          const baseNow = syncSettings.base;
+          if (!baseNow || !jsonEqual(localNow, baseNow) || syncUi.pending) {
+            syncUi.pending = false;
+            scheduleSyncPush(700);
+          }
+        }
+      }
+      if (ok) {
+        if (opts.manual && !opts.silent) showToast('Синхронизация завершена');
+        return { ok: true };
+      }
+      const message = syncUi.lastError || (syncUi.offline ? 'Нет сети' : 'Ошибка синхронизации');
+      if (opts.manual && !opts.silent) showToast(message === 'Нет сети' ? 'Нет сети — синхронизируем позже' : 'Не удалось синхронизировать: ' + message);
+      return { ok: false, error: message, offline: syncUi.offline };
+    })();
+    return syncInFlight;
+  }
+
+  /* ----- Статус в интерфейсе ----- */
+
+  function syncTimeLabel(iso) {
+    if (!iso) return 'ещё не выполнялась';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    const diff = Math.max(0, Date.now() - d.getTime());
+    if (diff < 60000) return 'только что';
+    if (diff < 3600000) {
+      const minutes = Math.floor(diff / 60000);
+      return minutes + ' ' + plural(minutes, 'минуту', 'минуты', 'минут') + ' назад';
+    }
+    const now = new Date();
+    const time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    if (d.toDateString() === now.toDateString()) return 'сегодня, ' + time;
+    return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) + ', ' + time;
+  }
+
+  function getSyncDescriptor() {
+    if (syncUi.syncing) {
+      return { key: 'syncing', tone: 'blue', dot: 'blue', icon: ICONS.sync, title: 'Синхронизация…', sub: 'Сверяем изменения' };
+    }
+    if (!syncSettings.token) {
+      return { key: 'disabled', tone: 'muted', dot: '', icon: ICONS.cloud, title: 'Синхронизация выключена', sub: 'Настроить' };
+    }
+    if (syncUi.lastError) {
+      return { key: 'error', tone: 'error', dot: 'red', icon: ICONS.cloudOff, title: 'Ошибка синхронизации', sub: 'Нажмите, чтобы проверить' };
+    }
+    if (syncUi.offline || navigator.onLine === false) {
+      return { key: 'offline', tone: 'offline', dot: 'amber', icon: ICONS.cloudOff, title: 'Нет сети', sub: 'Синхронизируем автоматически' };
+    }
+    return { key: 'synced', tone: 'synced', dot: 'green', icon: ICONS.cloudCheck, title: 'Синхронизировано', sub: syncTimeLabel(syncSettings.lastSyncAt) };
+  }
+
+  function renderSyncStatus() {
+    const d = getSyncDescriptor();
+    const side = document.getElementById('syncSideButton');
+    if (side) {
+      side.dataset.tone = d.tone;
+      side.dataset.syncState = d.key;
+      const icon = side.querySelector('.sync-icon');
+      if (icon) icon.innerHTML = d.icon;
+      const title = side.querySelector('.sync-title');
+      const sub = side.querySelector('.sync-sub');
+      if (title) title.textContent = d.title;
+      if (sub) sub.textContent = d.sub;
+      const dot = side.querySelector('.sync-dot');
+      if (dot) dot.className = 'sync-dot' + (d.dot ? ' ' + d.dot : '');
+      side.setAttribute('aria-label', d.title + '. ' + d.sub + '. Открыть синхронизацию');
+    }
+    const mobile = document.getElementById('mobileSyncButton');
+    if (mobile) {
+      mobile.dataset.tone = d.tone;
+      mobile.dataset.syncState = d.key;
+      const icon = mobile.querySelector('.mobile-sync-icon');
+      if (icon) icon.innerHTML = d.icon;
+      const dot = mobile.querySelector('.sync-dot');
+      if (dot) dot.className = 'sync-dot' + (d.dot ? ' ' + d.dot : '');
+      const label = d.title + '. ' + d.sub;
+      mobile.setAttribute('aria-label', label);
+      mobile.title = label;
+    }
+  }
+
+  /* ----- Окно синхронизации ----- */
+
+  function openSyncModal() {
+    openModal({ type: 'sync', tokenDraft: '', error: '', busy: false });
+  }
+
+  function deviceIdShort(id) {
+    const raw = String(id || '').replace(/^device_/, '');
+    return '…' + raw.slice(-4).toUpperCase();
+  }
+
+  function renderSyncModal() {
+    const m = activeModal;
+    if (!syncSettings.token) {
+      const content = '<form data-modal-form="sync-connect" novalidate>' +
+        '<div class="modal-body">' +
+          errorBlock(m.error) +
+          '<div class="sync-intro">' +
+            '<span class="sync-intro-icon">' + ICONS.cloud + '</span>' +
+            '<div><strong>Один журнал на всех устройствах</strong><p>После подключения изменения автоматически отправляются в ваш приватный репозиторий на GitHub и подтягиваются на других устройствах.</p></div>' +
+          '</div>' +
+          '<ol class="sync-steps">' +
+            '<li><span class="sync-step-num">1</span><div><b>Создайте токен на GitHub.</b> Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Название — <code>avtosmeta-sync</code>.</div></li>' +
+            '<li><span class="sync-step-num">2</span><div><b>Repository access:</b> «Only select repositories» → <code>' + esc(SYNC_CONFIG.owner + '/' + SYNC_CONFIG.repo) + '</code>.</div></li>' +
+            '<li><span class="sync-step-num">3</span><div><b>Repository permissions:</b> <code>Contents</code> → <b>Read and write</b>. Остальные права не нужны.</div></li>' +
+            '<li><span class="sync-step-num">4</span><div><b>Скопируйте токен</b> и вставьте сюда. Он останется только в этом браузере и не попадёт в код сайта.</div></li>' +
+          '</ol>' +
+          '<div class="sync-resource-row">' +
+            '<a class="btn btn-secondary btn-sm" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">' + ICONS.key + ' Создать токен ' + ICONS.external + '</a>' +
+            '<a class="link-btn" href="https://github.com/' + esc(SYNC_CONFIG.owner + '/' + SYNC_CONFIG.repo) + '" target="_blank" rel="noopener">Репозиторий синхронизации ' + ICONS.external + '</a>' +
+          '</div>' +
+          '<div class="field sync-token-field">' +
+            '<label class="field-label" for="syncTokenInput">Токен доступа GitHub</label>' +
+            '<input class="input sync-token-input" id="syncTokenInput" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" value="' + esc(m.tokenDraft || '') + '"' + (m.busy ? ' disabled' : '') + '>' +
+            '<span class="field-hint">Токен с доступом только к приватному репозиторию синхронизации. Он хранится только в этом браузере.</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="modal-foot">' +
+          '<button class="btn btn-secondary" type="button" data-modal-action="cancel">Закрыть</button>' +
+          '<button class="btn btn-primary" type="submit"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Подключаем…' : ICONS.check + ' Подключить синхронизацию') + '</button>' +
+        '</div>' +
+      '</form>';
+      return modalFrame({
+        size: 'md',
+        kicker: 'Синхронизация',
+        title: 'Подключить синхронизацию',
+        subtitle: 'Автоматическая синхронизация через приватный репозиторий GitHub.',
+        content: content
+      });
+    }
+
+    const d = getSyncDescriptor();
+    const isError = Boolean(syncUi.lastError);
+    const isOffline = d.key === 'offline';
+    const isSyncing = d.key === 'syncing';
+    const statusClass = 'sync-status-card' + (isError ? ' is-error' : isOffline ? ' is-offline' : isSyncing ? ' is-idle' : '');
+    const title = isError ? 'Нужно проверить синхронизацию' : isOffline ? 'Нет связи с GitHub' : isSyncing ? 'Идёт синхронизация…' : 'Синхронизация включена';
+    const text = isError
+      ? syncUi.lastError
+      : isOffline
+        ? 'Изменения сохранены на этом устройстве. Они отправятся автоматически, когда появится интернет.'
+        : isSyncing
+          ? 'Сверяем данные с облаком…'
+          : 'Изменения сохраняются автоматически. Открывайте приложение на другом устройстве — данные подтянутся.';
+    const statusIcon = (isError || isOffline) ? ICONS.cloudOff : isSyncing ? ICONS.sync : ICONS.cloudCheck;
+    const content = '<div class="modal-body">' +
+        '<div class="' + statusClass + '">' +
+          '<div class="sync-status-icon">' + statusIcon + '</div>' +
+          '<div><span class="sync-status-title">' + esc(title) + '</span><p class="sync-status-text">' + esc(text) + '</p></div>' +
+        '</div>' +
+        '<div class="sync-info-grid">' +
+          '<div class="sync-info-item"><span>Аккаунт</span><b>' + esc(syncSettings.login || 'GitHub') + '</b></div>' +
+          '<div class="sync-info-item"><span>Хранилище</span><b>' + esc(SYNC_CONFIG.owner + '/' + SYNC_CONFIG.repo) + '</b></div>' +
+          '<div class="sync-info-item"><span>Последняя синхронизация</span><b>' + esc(syncTimeLabel(syncSettings.lastSyncAt)) + '</b></div>' +
+          '<div class="sync-info-item"><span>Это устройство</span><b>' + esc(deviceIdShort(syncSettings.deviceId)) + '</b></div>' +
+        '</div>' +
+        '<p class="sync-note"><b>Чтобы подключить второе устройство,</b> откройте там приложение, нажмите иконку синхронизации и вставьте тот же токен. После этого всё будет происходить автоматически.</p>' +
+        '<p class="sync-note">Токен хранится только в этом браузере. Если отключить синхронизацию, данные останутся на устройстве.</p>' +
+      '</div>' +
+      '<div class="modal-foot">' +
+        '<button class="btn btn-danger-quiet" type="button" data-modal-action="sync-disconnect"' + (m.busy ? ' disabled' : '') + '>Отключить</button>' +
+        '<button class="btn btn-secondary" type="button" data-modal-action="sync-now"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Синхронизируем…' : ICONS.sync + ' Синхронизировать сейчас') + '</button>' +
+        '<button class="btn btn-primary" type="button" data-modal-action="cancel">Готово</button>' +
+      '</div>';
+    return modalFrame({
+      size: 'md',
+      kicker: 'Синхронизация',
+      title: 'Синхронизация с GitHub',
+      subtitle: 'Приватный репозиторий · только по вашему токену',
+      content: content
+    });
+  }
+
+  function connectSyncFromModal() {
+    if (!activeModal || activeModal.type !== 'sync' || activeModal.busy) return;
+    const token = String(activeModal.tokenDraft || '').trim();
+    if (!token) {
+      activeModal.error = 'Вставьте токен GitHub.';
+      renderModal({ focusSelector: '#syncTokenInput' });
+      return;
+    }
+    activeModal.tokenDraft = token;
+    activeModal.error = '';
+    activeModal.busy = true;
+    renderModal({ noAutofocus: true });
+    connectSync(token).then(function () {
+      if (!activeModal || activeModal.type !== 'sync') return;
+      activeModal.busy = false;
+      activeModal.tokenDraft = '';
+      activeModal.error = '';
+      renderSyncStatus();
+      renderApp();
+      renderModal({ noAutofocus: true });
+      showToast('Синхронизация включена');
+    }).catch(function (error) {
+      if (!activeModal || activeModal.type !== 'sync') return;
+      activeModal.busy = false;
+      activeModal.error = error && error.message ? error.message : 'Не удалось подключить синхронизацию.';
+      renderSyncStatus();
+      renderModal({ focusSelector: '#syncTokenInput' });
+    });
+  }
+
+  function manualSyncFromModal() {
+    if (!activeModal || activeModal.type !== 'sync' || activeModal.busy) return;
+    activeModal.busy = true;
+    activeModal.error = '';
+    renderModal({ noAutofocus: true });
+    syncNow({ silent: true }).then(function (result) {
+      if (!activeModal || activeModal.type !== 'sync') return;
+      activeModal.busy = false;
+      activeModal.error = result && result.ok ? '' : ((result && result.error) || 'Не удалось синхронизировать данные.');
+      renderSyncStatus();
+      renderModal({ noAutofocus: true });
+      if (result && result.ok) showToast('Синхронизация завершена');
+      else showToast(result && result.offline ? 'Нет сети — синхронизируем позже' : 'Не удалось синхронизировать: ' + activeModal.error);
+    });
+  }
+
+  function disconnectSyncFromModal() {
+    if (!activeModal || activeModal.type !== 'sync' || activeModal.busy) return;
+    disconnectSync();
+    activeModal.tokenDraft = '';
+    activeModal.error = '';
+    renderModal({ noAutofocus: true });
+    showToast('Синхронизация отключена на этом устройстве');
+  }
+
+  function initSync() {
+    window.addEventListener('online', function () {
+      syncUi.offline = false;
+      renderSyncStatus();
+      if (syncSettings.token) syncNow({ silent: true });
+    });
+    window.addEventListener('offline', function () {
+      syncUi.offline = true;
+      renderSyncStatus();
+    });
+    window.addEventListener('focus', function () {
+      if (!document.hidden) pollSync();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) pollSync();
+    });
+    if (syncPollTimer) window.clearInterval(syncPollTimer);
+    syncPollTimer = window.setInterval(function () {
+      if (!document.hidden) pollSync();
+    }, SYNC_POLL_MS);
+    if (syncSettings.token) {
+      syncNow({ silent: true, startup: true });
+    }
+  }
+
   /* ---------- События страницы ---------- */
 
   document.addEventListener('click', function (event) {
@@ -5245,6 +6385,10 @@ img, svg { display: block; }
     }
     if (action === 'open-car-menu') {
       openCarMenuModal();
+      return;
+    }
+    if (action === 'open-sync') {
+      openSyncModal();
       return;
     }
     if (action === 'export-data') {
@@ -5321,6 +6465,8 @@ img, svg { display: block; }
 
   renderApp();
   saveState();
+  appReady = true;
+  initSync();
 })();
 
   </script>
