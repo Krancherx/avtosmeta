@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173c32">
+  <meta name="description" content="Сервисная смета — журнал обслуживания автомобиля: пробег, работы, запчасти, стоимость и следующая замена.">
+  <title>Смета — журнал обслуживания автомобиля</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173c32'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23f6ebd2' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='32' r='4' fill='%23e2a253'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Боковая панель">
+      <button class="brand" type="button" data-action="set-view" data-view="smeta" aria-label="Смета — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <rect width="40" height="40" rx="12" fill="#F5EAD2"/>
+            <path d="M11 14.5h18M11 20h13M11 25.5h16" stroke="#173C32" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="27.5" cy="20" r="2.4" fill="#D49247"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Смета</span>
+          <span class="brand-tagline">сервисный журнал</span>
+        </span>
+      </button>
+
+      <nav class="side-nav" aria-label="Разделы">
+        <button class="nav-item is-active" type="button" data-action="set-view" data-view="smeta" data-nav="smeta">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          </span>
+          <span>Смета</span>
+          <span class="nav-badge" id="navRecordCount" hidden></span>
+        </button>
+        <button class="nav-item" type="button" data-action="set-view" data-view="regulations" data-nav="regulations">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4"/><path d="M16 3.5v3h3"/></svg>
+          </span>
+          <span>Регламент</span>
+        </button>
+      </nav>
+
+      <section class="garage" aria-labelledby="garageTitle">
+        <div class="side-section-head">
+          <span class="side-section-title" id="garageTitle">Гараж</span>
+          <span class="side-section-count" id="garageCount">2</span>
+        </div>
+        <div class="garage-list" id="garageList"></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="local-note">
+          <span class="local-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.5v5.3c0 4.3 2.9 7.3 7 8.7 4.1-1.4 7-4.4 7-8.7V6.5l-7-3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>
+          </span>
+          <span>Данные хранятся<br>в этом браузере</span>
+        </div>
+        <button class="side-link" type="button" data-action="export-data">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg>
+          Скачать копию данных
+        </button>
+      </div>
+    </aside>
+
+    <header class="mobile-topbar">
+      <button class="brand brand--mobile" type="button" data-action="set-view" data-view="smeta" aria-label="Смета — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="12" fill="#173C32"/>
+            <path d="M11 14.5h18M11 20h13M11 25.5h16" stroke="#F5EAD2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="27.5" cy="20" r="2.4" fill="#D49247"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name brand-name--dark">Смета</span>
+          <span class="brand-tagline brand-tagline--dark">сервисный журнал</span>
+        </span>
+      </button>
+      <button class="mobile-garage-btn" type="button" data-action="open-car-menu" aria-haspopup="dialog">
+        <span class="mobile-garage-label">Автомобиль</span>
+        <span class="mobile-garage-value" id="mobileCarLabel">—</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </header>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <div id="viewRoot"></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Мобильная навигация">
+      <button class="bottom-nav-item is-active" type="button" data-action="set-view" data-view="smeta" data-nav="smeta">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>Смета</span>
+      </button>
+      <button class="bottom-nav-add" type="button" data-action="open-add" aria-label="Добавить запись">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="bottom-nav-item" type="button" data-action="set-view" data-view="regulations" data-nav="regulations">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4"/></svg>
+        <span>Регламент</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
