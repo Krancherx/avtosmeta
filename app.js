@@ -791,6 +791,7 @@
         '</p>' +
       '</div>' +
       '<div class="head-actions">' +
+        '<button class="btn btn-secondary" type="button" data-action="import-backup">Восстановить копию</button>' +
         '<button class="btn btn-primary hide-mobile" type="button" data-action="open-add">' + ICONS.plus + ' Добавить запись</button>' +
       '</div>' +
     '</div>';
@@ -859,11 +860,17 @@
   function renderPlanPanel(car, plan, metrics) {
     const withPlan = plan.filter(function (info) { return info.status !== 'nodata'; });
     const noHistory = plan.filter(function (info) { return !info.hasLast; });
+    const filter = ui.planFilter || 'all';
+    const visible = withPlan.filter(function (info) { return filter === 'all' || info.status === filter; });
+    const filters = '<div class="panel-tools" aria-label="Фильтр плана">' +
+      [['all','Все'], ['overdue','Просрочено'], ['soon','Скоро']].map(function (pair) {
+        return '<button type="button" class="chip-btn" data-action="plan-filter" data-filter="' + pair[0] + '" aria-pressed="' + (filter === pair[0]) + '">' + pair[1] + '</button>';
+      }).join('') + '</div>';
     let body = '';
     if (withPlan.length === 0) {
       body = renderPlanEmpty(car);
     } else {
-      body = '<div class="plan-list">' + withPlan.map(function (info) { return renderPlanRow(car, info); }).join('') + '</div>';
+      body = visible.length ? '<div class="plan-list">' + visible.map(function (info) { return renderPlanRow(car, info); }).join('') + '</div>' : '<p class="panel-sub">Нет работ по выбранному фильтру.</p>';
     }
     let foot = '';
     if (withPlan.length) {
@@ -884,7 +891,7 @@
           '<button class="link-btn" type="button" data-action="set-view" data-view="regulations">Весь регламент ' + ICONS.arrow + '</button>' +
         '</div>' +
       '</div>' +
-      body +
+      filters + body +
       foot +
     '</section>';
   }
@@ -924,7 +931,8 @@
         '<p class="plan-due-note">' + esc(dueStatusText(info)) + '</p>' +
         '<div class="progress" aria-hidden="true"><span style="width:' + progressPct + '%"></span></div>' +
       '</div>' +
-      '<div class="plan-price"><span class="plan-price-label">Цена следующей</span>' + priceHtml + '</div>' +
+      '<div class="plan-price"><span class="plan-price-label">Цена следующей</span>' + priceHtml +
+        '<button class="link-btn" type="button" data-action="open-add" data-schedule-id="' + esc(s.id) + '">Выполнено</button></div>' +
     '</article>';
   }
 
@@ -2247,6 +2255,37 @@
     if (metaDot) metaDot.className = 'status-dot ' + (metrics.overdueCount ? 'overdue' : 'ok');
   }
 
+  // Restore only complete application backups; never overwrite on a parse error.
+  async function importBackup(file) {
+    try {
+      if (!file || file.size > 20 * 1024 * 1024) throw new Error('Файл отсутствует или слишком большой');
+      const raw = JSON.parse(await file.text());
+      if (!raw || !Array.isArray(raw.cars) || !raw.cars.length) throw new Error('Нет автомобилей');
+      const ids = new Set();
+      raw.cars.forEach(function (car) {
+        if (!car || typeof car.id !== 'string' || !car.id || ids.has(car.id) ||
+            !Array.isArray(car.visits) || !Array.isArray(car.schedule)) throw new Error('Некорректная структура гаража');
+        ids.add(car.id);
+        car.visits.forEach(function (v) {
+          if (!v || !Array.isArray(v.items) || v.items.some(function (it) { return !it || typeof it !== 'object'; })) throw new Error('Некорректная история');
+        });
+        if (car.schedule.some(function (r) { return !r || typeof r !== 'object'; })) throw new Error('Некорректный регламент');
+      });
+      const restored = normalizeState(raw);
+      if (!restored) throw new Error('Не удалось прочитать копию');
+      if (!window.confirm('Восстановить копию? Текущий гараж будет заменён. При включённой синхронизации изменения могут передаться на другие устройства. Сначала скачайте текущую копию.')) return;
+      const previous = state;
+      state = restored;
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (error) { state = previous; throw error; }
+      saveState();
+      renderApp();
+      showToast('Резервная копия восстановлена');
+    } catch (error) {
+      window.alert('Не удалось восстановить копию: ' + error.message);
+    }
+  }
+
   function exportData() {
     try {
       const payload = JSON.stringify(state, null, 2);
@@ -3082,6 +3121,19 @@
     }
     if (action === 'open-sync') {
       openSyncModal();
+      return;
+    }
+    if (action === 'import-backup') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.onchange = function () { if (input.files[0]) importBackup(input.files[0]); };
+      input.click();
+      return;
+    }
+    if (action === 'plan-filter') {
+      ui.planFilter = target.dataset.filter || 'all';
+      renderApp();
       return;
     }
     if (action === 'export-data') {
