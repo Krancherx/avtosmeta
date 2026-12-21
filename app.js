@@ -582,9 +582,11 @@
     let laborSum = 0;
     let knownWorks = 0;
     let totalWorks = 0;
+    let completeWorks = 0;
     car.visits.forEach(function (visit) {
       visit.items.forEach(function (item) {
         totalWorks += 1;
+        if (item.partsCost !== null && item.laborCost !== null) completeWorks += 1;
         let any = false;
         if (item.partsCost !== null) { partsSum += item.partsCost; any = true; }
         if (item.laborCost !== null) { laborSum += item.laborCost; any = true; }
@@ -604,6 +606,7 @@
       labor: knownWorks ? laborSum : null,
       total: knownWorks ? partsSum + laborSum : null,
       knownWorks: knownWorks,
+      completeWorks: completeWorks,
       totalWorks: totalWorks,
       planCount: planned.length,
       overdueCount: overdue,
@@ -791,6 +794,7 @@
         '</p>' +
       '</div>' +
       '<div class="head-actions">' +
+        '<button class="btn btn-secondary" type="button" data-action="export-data">Скачать копию</button>' +
         '<button class="btn btn-secondary" type="button" data-action="import-backup">Восстановить копию</button>' +
         '<button class="btn btn-primary hide-mobile" type="button" data-action="open-add">' + ICONS.plus + ' Добавить запись</button>' +
       '</div>' +
@@ -810,7 +814,7 @@
         : 'Стоимость появится после первой записи';
     } else {
       costSub = 'Запчасти ' + fmtRub(metrics.parts || 0) + ' · работа ' + fmtRub(metrics.labor || 0) +
-        (metrics.knownWorks < metrics.totalWorks ? '<br>Заполнено ' + metrics.knownWorks + ' из ' + metrics.totalWorks + ' ' + worksGen(metrics.totalWorks) : '');
+        (metrics.completeWorks < metrics.totalWorks ? '<br>Полная цена: ' + metrics.completeWorks + ' из ' + metrics.totalWorks + ' ' + worksGen(metrics.totalWorks) + ' · сумма неполная' : '');
     }
 
     let planSub;
@@ -3075,7 +3079,7 @@
       return;
     }
     if (action === 'open-add') {
-      openVisitModal({});
+      openVisitModal({ categoryId: target.dataset.scheduleId || null });
       return;
     }
     if (action === 'toggle-visit') {
